@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-accent: #4361EE;
+  --color-accent-light: #6B83F5;
+  --color-accent-subtle: #EEF1FD;
+
+  /* Surfaces */
+  --color-surface: #FFFFFF;
+  --color-canvas: #F5F6FA;
+
+  /* Borders */
+  --color-border: #E8EBF0;
+  --color-border-light: #F0F1F5;
+
+  /* Text */
+  --color-ink: #1A1D26;
+  --color-ink-secondary: #5A6178;
+  --color-ink-muted: #8E95A9;
+
+  /* Semantic */
+  --color-success: #22C55E;
+  --color-success-subtle: #ECFDF5;
+  --color-warning: #F59E0B;
+  --color-warning-subtle: #FFFBEB;
+  --color-danger: #EF4444;
+  --color-danger-subtle: #FEF2F2;
+  --color-danger-border: #FECACA;
+
+  /* Font families */
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #F5F6FA;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(67, 97, 238, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(124, 58, 237, 0.03) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: #1A1D26;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display headings get the serif font */
+h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Page fade-in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.3s ease-out both;
+}
+
+/* Modal backdrop animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-backdrop { animation: fadeIn 0.2s ease-out both; }
+.animate-modal { animation: scaleIn 0.2s ease-out both; }
+.animate-tooltip { animation: tooltipIn 0.15s ease-out both; }
+
+@keyframes tooltipIn {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Smooth hover transitions on cards */
+.card-hover {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card-hover:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}

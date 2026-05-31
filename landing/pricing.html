@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | Skiru</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        brand: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-item.open .faq-content {
+            max-height: 500px;
+        }
+        .faq-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-brand-600">Skiru</a>
+                </div>
+                <div class="hidden md:flex space-x-1">
+                    <a href="index.html" class="px-3 py-2 text-gray-700 hover:text-brand-600 transition">Home</a>
+                    <a href="features.html" class="px-3 py-2 text-gray-700 hover:text-brand-600 transition">Features</a>
+                    <a href="pricing.html" class="px-3 py-2 text-brand-600 font-medium">Pricing</a>
+                    <a href="docs.html" class="px-3 py-2 text-gray-700 hover:text-brand-600 transition">Docs</a>
+                    <a href="blog.html" class="px-3 py-2 text-gray-700 hover:text-brand-600 transition">Blog</a>
+                    <a href="changelog.html" class="px-3 py-2 text-gray-700 hover:text-brand-600 transition">Changelog</a>
+                    <a href="about.html" class="px-3 py-2 text-gray-700 hover:text-brand-600 transition">Über uns</a>
+                </div>
+                <div>
+                    <a href="https://github.com/schwarzbr0t/skiru" target="_blank" class="text-gray-700 hover:text-brand-600 transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 bg-gradient-to-b from-brand-50 to-white">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Transparent und fair
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Wählen Sie den Plan, der zu Ihrer Organisation passt. Alle Pläne bieten vollständige Funktionalität und einfaches Upgrade.
+            </p>
+        </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+
+                <!-- Community Card -->
+                <div class="border border-gray-200 rounded-lg p-8 bg-white hover:shadow-lg transition duration-300">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Community</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-gray-900">0€</span>
+                        <span class="text-gray-600 ml-2">/ für immer</span>
+                    </div>
+                    <p class="text-gray-600 mb-8 text-sm">Perfekt für kleine Teams und Einzelentwickler</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Self-Hosted</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">MIT License</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Unbegrenzte Nutzer</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Skill-Matrix & Gap-Analyse</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Team-Management</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Reports & Analytics</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">REST API <span class="text-amber-600 text-xs font-bold">COMING SOON</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Community Support</span>
+                        </li>
+                    </ul>
+                    <a href="https://github.com/schwarzbr0t/skiru" class="block w-full bg-gray-100 text-gray-900 py-3 px-4 rounded-lg font-medium text-center hover:bg-gray-200 transition">
+                        Jetzt starten
+                    </a>
+                </div>
+
+                <!-- Cloud Pro Card (Featured) -->
+                <div class="border-2 border-brand-600 rounded-lg p-8 bg-gradient-to-br from-brand-50 to-white shadow-xl transform md:scale-105 relative">
+                    <div class="absolute -top-4 left-8 bg-brand-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                        Beliebt
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 mt-4">Cloud Pro</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-gray-900">49€</span>
+                        <span class="text-gray-600 ml-2">/ Monat</span>
+                    </div>
+                    <p class="text-gray-600 mb-8 text-sm">Für wachsende Teams mit bis zu 100 Mitarbeitern</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Alles aus Community</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Managed Cloud Hosting</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Automatische Backups</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">SSO (SAML/OIDC) <span class="text-amber-600 text-xs font-bold">COMING SOON</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Bis zu 100 Mitarbeiter</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Priority Email Support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Custom Domain <span class="text-amber-600 text-xs font-bold">COMING SOON</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Automatische Updates</span>
+                        </li>
+                    </ul>
+                    <button class="block w-full bg-brand-600 text-white py-3 px-4 rounded-lg font-medium text-center hover:bg-brand-700 transition">
+                        Kostenlos testen
+                    </button>
+                </div>
+
+                <!-- Enterprise Card -->
+                <div class="border border-gray-200 rounded-lg p-8 bg-white hover:shadow-lg transition duration-300">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-gray-900">Individuell</span>
+                    </div>
+                    <p class="text-gray-600 mb-8 text-sm">Für große Organisationen mit speziellen Anforderungen</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Alles aus Cloud Pro</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Unbegrenzte Mitarbeiter</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Dedicated Instance <span class="text-amber-600 text-xs font-bold">COMING SOON</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Custom Integrations <span class="text-amber-600 text-xs font-bold">COMING SOON</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">SLA & Dedicated Support <span class="text-amber-600 text-xs font-bold">COMING SOON</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Audit Logs & Compliance <span class="text-amber-600 text-xs font-bold">COMING SOON</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">On-Premise Option <span class="text-amber-600 text-xs font-bold">COMING SOON</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">Custom Onboarding</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full bg-brand-600 text-white py-3 px-4 rounded-lg font-medium text-center hover:bg-brand-700 transition">
+                        Kontakt aufnehmen
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison Table -->
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
+                Detaillierter Vergleich
+            </h2>
+
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="bg-white border-b-2 border-gray-200">
+                            <th class="px-6 py-4 text-left font-semibold text-gray-900">Feature</th>
+                            <th class="px-6 py-4 text-center font-semibold text-gray-900">Community</th>
+                            <th class="px-6 py-4 text-center font-semibold text-gray-900">Cloud Pro</th>
+                            <th class="px-6 py-4 text-center font-semibold text-gray-900">Enterprise</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Core Features -->
+                        <tr class="bg-gray-100 border-b border-gray-200">
+                            <td colspan="4" class="px-6 py-3 font-semibold text-gray-900">Core Features</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Skill-Matrix</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Gap-Analyse</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Team-Management</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Reports & Analytics</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">REST API <span class="text-amber-600 text-xs font-bold">COMING SOON</span></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+
+                        <!-- Hosting -->
+                        <tr class="bg-gray-100 border-b border-gray-200">
+                            <td colspan="4" class="px-6 py-3 font-semibold text-gray-900">Hosting & Infrastruktur</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Self-Hosting</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Managed Cloud Hosting</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Dedicated Instance</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Automatische Backups</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Automatische Updates</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+
+                        <!-- Security -->
+                        <tr class="bg-gray-100 border-b border-gray-200">
+                            <td colspan="4" class="px-6 py-3 font-semibold text-gray-900">Security & Compliance</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">SSO (SAML/OIDC) <span class="text-amber-600 text-xs font-bold">COMING SOON</span></td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Audit Logs & Compliance <span class="text-amber-600 text-xs font-bold">COMING SOON</span></td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+
+                        <!-- Support -->
+                        <tr class="bg-gray-100 border-b border-gray-200">
+                            <td colspan="4" class="px-6 py-3 font-semibold text-gray-900">Support</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Community Support</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Priority Email Support</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Dedicated Support</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">SLA Garantie</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+
+                        <!-- Scale -->
+                        <tr class="bg-gray-100 border-b border-gray-200">
+                            <td colspan="4" class="px-6 py-3 font-semibold text-gray-900">Skalierung</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Max. Mitarbeiter</td>
+                            <td class="px-6 py-4 text-center text-gray-900">Unbegrenzt</td>
+                            <td class="px-6 py-4 text-center text-gray-900">100</td>
+                            <td class="px-6 py-4 text-center text-gray-900">Unbegrenzt</td>
+                        </tr>
+                        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                            <td class="px-6 py-4 text-gray-900">Custom Integrations <span class="text-amber-600 text-xs font-bold">COMING SOON</span></td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center text-gray-400">–</td>
+                            <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add-ons Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
+                Premium Add-ons
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Erweitern Sie Skiru mit zusätzlichen Funktionen für spezielle Anforderungen.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Addon 1 -->
+                <div class="border border-gray-200 rounded-lg p-8 hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Zertifikats-Tracking</h3>
+                    <p class="text-3xl font-bold text-brand-600 mb-4">19€<span class="text-lg text-gray-600 ml-2">/Monat</span></p>
+                    <p class="text-gray-600 mb-6">Automatisches Tracking und Verwaltung von Zertifikaten und Qualifikationen mit Ablauf-Benachrichtigungen.</p>
+                    <a href="#contact" class="text-brand-600 font-medium hover:text-brand-700 transition">Hinzufügen →</a>
+                </div>
+
+                <!-- Addon 2 -->
+                <div class="border border-gray-200 rounded-lg p-8 hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">HR-System Sync<span class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full ml-1">COMING SOON</span></h3>
+                    <p class="text-3xl font-bold text-brand-600 mb-4">29€<span class="text-lg text-gray-600 ml-2">/Monat</span></p>
+                    <p class="text-gray-600 mb-6">Nahtlose Integration mit Personio, SAP, BambooHR und anderen HR-Systemen für automatisierte Datensynchronisation.</p>
+                    <a href="#contact" class="text-brand-600 font-medium hover:text-brand-700 transition">Hinzufügen →</a>
+                </div>
+
+                <!-- Addon 3 -->
+                <div class="border border-gray-200 rounded-lg p-8 hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">AI Skill-Vorschläge</h3>
+                    <p class="text-3xl font-bold text-brand-600 mb-4">15€<span class="text-lg text-gray-600 ml-2">/Monat</span></p>
+                    <p class="text-gray-600 mb-6">KI-gestützte Empfehlungen für Trainings und Skillentwicklung basierend auf Branchentrends und Best Practices.</p>
+                    <a href="#contact" class="text-brand-600 font-medium hover:text-brand-700 transition">Hinzufügen →</a>
+                </div>
+
+                <!-- Addon 4 -->
+                <div class="border border-gray-200 rounded-lg p-8 hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Advanced Analytics<span class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full ml-1">COMING SOON</span></h3>
+                    <p class="text-3xl font-bold text-brand-600 mb-4">25€<span class="text-lg text-gray-600 ml-2">/Monat</span></p>
+                    <p class="text-gray-600 mb-6">Erweiterte Analysen, benutzerdefinierte Berichte, Trend-Analyse und prädiktive Insights für die Workforce-Planung.</p>
+                    <a href="#contact" class="text-brand-600 font-medium hover:text-brand-700 transition">Hinzufügen →</a>
+                </div>
+
+                <!-- Addon 5 -->
+                <div class="border border-gray-200 rounded-lg p-8 hover:shadow-lg transition duration-300 md:col-span-2 lg:col-span-1">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Custom Addon Development<span class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full ml-1">COMING SOON</span></h3>
+                    <p class="text-3xl font-bold text-brand-600 mb-4">Ab 2.000€<span class="text-lg text-gray-600 ml-2">einmalig</span></p>
+                    <p class="text-gray-600 mb-6">Entwicklungskosten für benutzerdefinierte Integrationen und Features speziell nach Ihren Anforderungen.</p>
+                    <a href="#contact" class="text-brand-600 font-medium hover:text-brand-700 transition">Kontaktieren →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
+                Häufig gestellte Fragen
+            </h2>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item border border-gray-200 rounded-lg bg-white">
+                    <div class="faq-toggle p-6 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition">
+                        <h3 class="text-lg font-semibold text-gray-900">Kann ich von Community auf Cloud wechseln?</h3>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </div>
+                    <div class="faq-content px-6 pb-6 text-gray-700">
+                        <p>Ja, einfach. Sie können jederzeit von der Community-Version zur Cloud Pro Version wechseln. Ihre Daten können einfach migriert werden und Sie profitieren sofort von Managed Hosting, automatischen Backups und Priority Support.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item border border-gray-200 rounded-lg bg-white">
+                    <div class="faq-toggle p-6 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition">
+                        <h3 class="text-lg font-semibold text-gray-900">Welche Zahlungsmethoden akzeptiert ihr?</h3>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </div>
+                    <div class="faq-content px-6 pb-6 text-gray-700">
+                        <p>Wir akzeptieren Kreditkarten (Visa, Mastercard, American Express), SEPA-Überweisungen und monatliche Rechnungen für Jahresverpflichtungen. Enterprise-Kunden können individuelle Zahlungsbedingungen vereinbaren.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item border border-gray-200 rounded-lg bg-white">
+                    <div class="faq-toggle p-6 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition">
+                        <h3 class="text-lg font-semibold text-gray-900">Gibt es einen Rabatt für Jahresabonnements?</h3>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </div>
+                    <div class="faq-content px-6 pb-6 text-gray-700">
+                        <p>Ja, Jahresabonnements für Cloud Pro erhalten 15% Rabatt. Das entspricht nur 49€ × 10,2 Monaten statt 12 Monaten voller Preis. Kontaktieren Sie unser Sales-Team für weitere Rabattmöglichkeiten bei größeren Bestellungen.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item border border-gray-200 rounded-lg bg-white">
+                    <div class="faq-toggle p-6 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition">
+                        <h3 class="text-lg font-semibold text-gray-900">Was passiert mit meinen Daten wenn ich kündige?</h3>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </div>
+                    <div class="faq-content px-6 pb-6 text-gray-700">
+                        <p>Bei Cloud Pro: Sie haben 30 Tage Zeit, um Ihre Daten zu exportieren. Nach dieser Frist werden sie gelöscht. Bei Community/Self-Hosted: Alle Daten bleiben in Ihrer Kontrolle und können jederzeit exportiert oder archiviert werden.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item border border-gray-200 rounded-lg bg-white">
+                    <div class="faq-toggle p-6 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition">
+                        <h3 class="text-lg font-semibold text-gray-900">Kann ich Skiru auch On-Premise betreiben?</h3>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </div>
+                    <div class="faq-content px-6 pb-6 text-gray-700">
+                        <p>Ja. Die Community-Version kann auf Ihren eigenen Servern gehostet werden. Zusätzlich bietet der Enterprise-Plan auch eine On-Premise Option mit Dedicated Support und Custom Integrations.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item border border-gray-200 rounded-lg bg-white">
+                    <div class="faq-toggle p-6 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition">
+                        <h3 class="text-lg font-semibold text-gray-900">Gibt es Rabatte für NGOs / Bildungseinrichtungen?</h3>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </div>
+                    <div class="faq-content px-6 pb-6 text-gray-700">
+                        <p>Ja, wir bieten 50% Rabatt auf Cloud Pro für registrierte NGOs und Bildungseinrichtungen. Kontaktieren Sie unser Team mit entsprechenden Nachweisen.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="faq-item border border-gray-200 rounded-lg bg-white">
+                    <div class="faq-toggle p-6 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition">
+                        <h3 class="text-lg font-semibold text-gray-900">Was ist im Community Support enthalten?</h3>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </div>
+                    <div class="faq-content px-6 pb-6 text-gray-700">
+                        <p>Community Support umfasst: GitHub Issues für Bug Reports, Discord Community Channel für Diskussionen mit anderen Nutzern, Umfangreiche Dokumentation und Community-Beiträge. Keine garantierte Response-Zeit.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 8 -->
+                <div class="faq-item border border-gray-200 rounded-lg bg-white">
+                    <div class="faq-toggle p-6 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition">
+                        <h3 class="text-lg font-semibold text-gray-900">Wie funktionieren die Addons bei Self-Hosting?</h3>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </div>
+                    <div class="faq-content px-6 pb-6 text-gray-700">
+                        <p>Bei Self-Hosting können Sie Addons kostenlos selbst installieren und konfigurieren. Bezahlte Addons wie HR-Sync oder AI Suggestions erfordern einen Lizenzschlüssel, der an das Community-Abonnement gebunden ist.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 md:py-24 bg-brand-600 text-white">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Noch Fragen?</h2>
+            <p class="text-xl text-brand-100 mb-8">
+                Unser Team hilft Ihnen gerne bei der Wahl des richtigen Plans für Ihre Organisation.
+            </p>
+            <a href="mailto:contact@skiru.io" class="inline-block bg-white text-brand-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                Kontakt aufnehmen
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-white font-bold mb-4">Skiru</h3>
+                    <p class="text-sm">Open-Source Skill Management für moderne Teams.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Produkt</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="features.html" class="hover:text-white transition">Features</a></li>
+                        <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="docs.html" class="hover:text-white transition">Dokumentation</a></li>
+                        <li><a href="https://github.com/schwarzbr0t/skiru" class="hover:text-white transition">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Community</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="changelog.html" class="hover:text-white transition">Changelog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Discord</a></li>
+                        <li><a href="#" class="hover:text-white transition">Twitter</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Datenschutz</a></li>
+                        <li><a href="#" class="hover:text-white transition">Impressum</a></li>
+                        <li><a href="#" class="hover:text-white transition">Lizenz (MIT)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2025 Skiru. Made with love for skill development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FAQ Toggle Script -->
+    <script>
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                faqItem.classList.toggle('open');
+
+                // Rotate icon
+                const icon = this.querySelector('svg');
+                if (faqItem.classList.contains('open')) {
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

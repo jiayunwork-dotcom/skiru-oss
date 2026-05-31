@@ -1,0 +1,35 @@
+name: Sync Public Mirror
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: github.repository == 'schwarzbr0t/skiru'
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Strip premium code
+        run: |
+          chmod +x scripts/strip-premium.sh
+          ./scripts/strip-premium.sh /tmp/public-build
+
+      - name: Push to public repo
+        env:
+          PUBLIC_REPO_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+        run: |
+          cd /tmp/public-build
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b main
+          git add -A
+          git commit -m "Sync from private repo ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git remote add public "https://x-access-token:${PUBLIC_REPO_TOKEN}@github.com/schwarzbr0t/skiru-oss.git"
+          git push public main --force

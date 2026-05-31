@@ -1,0 +1,25 @@
+# Runs the frontend app alongside Supabase local dev.
+#
+# Prerequisites: run `npx supabase start` first to start the backend.
+# Then: docker compose -f docker/docker-compose.yml up --build
+#
+# The app connects to the Supabase API gateway (Kong) via the shared
+# Docker network that `supabase start` creates.
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-http://localhost:54330}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:?Set VITE_SUPABASE_ANON_KEY in .env or environment}
+    ports:
+      - "3000:80"
+    networks:
+      - supabase
+
+networks:
+  supabase:
+    external: true
+    name: supabase_network_skiru

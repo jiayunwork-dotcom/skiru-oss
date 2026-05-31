@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skiru - Self-Hosting Dokumentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Monaco', 'Courier New', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Inter, sans-serif;
+        }
+        .code-block {
+            background-color: #111827;
+            color: #4ade80;
+            font-family: Monaco, 'Courier New', monospace;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            border: 1px solid #374151;
+        }
+        .sidebar-link {
+            transition: all 0.2s;
+        }
+        .sidebar-link:hover {
+            color: #2563eb;
+            padding-left: 1rem;
+        }
+        .sidebar-link.active {
+            color: #2563eb;
+            border-left: 3px solid #2563eb;
+            padding-left: calc(1rem - 3px);
+        }
+        h2 {
+            scroll-margin-top: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation Bar -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="font-bold text-xl text-brand-600">Skiru</a>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="index.html" class="text-gray-700 hover:text-brand-600 transition">Home</a>
+                        <a href="features.html" class="text-gray-700 hover:text-brand-600 transition">Features</a>
+                        <a href="pricing.html" class="text-gray-700 hover:text-brand-600 transition">Pricing</a>
+                        <a href="docs.html" class="text-brand-600 font-semibold">Dokumentation</a>
+                        <a href="blog.html" class="text-gray-700 hover:text-brand-600 transition">Blog</a>
+                        <a href="changelog.html" class="text-gray-700 hover:text-brand-600 transition">Changelog</a>
+                        <a href="about.html" class="text-gray-700 hover:text-brand-600 transition">Über uns</a>
+                    </div>
+                </div>
+                <button class="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition">
+                    Anmelden
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Left Sidebar Navigation -->
+        <aside class="hidden lg:block w-64 bg-gray-50 border-r border-gray-200 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+            <nav class="p-6 space-y-2">
+                <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4">Dokumentation</h3>
+
+                <a href="#quickstart" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">Schnellstart</a>
+                <a href="#prerequisites" class="sidebar-link block px-4 py-2 text-sm text-gray-600 ml-2 hover:text-brand-600">Voraussetzungen</a>
+                <a href="#installation" class="sidebar-link block px-4 py-2 text-sm text-gray-600 ml-2 hover:text-brand-600">Installation</a>
+
+                <a href="#supabase" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">Supabase Setup</a>
+                <a href="#supabase-cli" class="sidebar-link block px-4 py-2 text-sm text-gray-600 ml-2 hover:text-brand-600">CLI installieren</a>
+                <a href="#supabase-start" class="sidebar-link block px-4 py-2 text-sm text-gray-600 ml-2 hover:text-brand-600">Lokal starten</a>
+                <a href="#migrations" class="sidebar-link block px-4 py-2 text-sm text-gray-600 ml-2 hover:text-brand-600">Migrationen</a>
+
+                <a href="#env-vars" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">Umgebungsvariablen</a>
+
+                <a href="#development" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">Entwicklung</a>
+
+                <a href="#docker" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">Docker Deployment</a>
+                <a href="#dockerfile" class="sidebar-link block px-4 py-2 text-sm text-gray-600 ml-2 hover:text-brand-600">Dockerfile erklärt</a>
+                <a href="#docker-compose" class="sidebar-link block px-4 py-2 text-sm text-gray-600 ml-2 hover:text-brand-600">Docker Compose</a>
+
+                <a href="#production" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">Production Supabase</a>
+
+                <a href="#configuration" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">Konfiguration</a>
+
+                <a href="#api-reference" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">API Referenz</a>
+
+                <a href="#troubleshooting" class="sidebar-link block px-4 py-2 text-sm text-gray-700 hover:text-brand-600">Fehlerbehebung</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+            <!-- Schnellstart -->
+            <section id="quickstart" class="mb-16">
+                <h1 class="text-4xl font-bold text-gray-900 mb-8">Self-Hosting Dokumentation</h1>
+                <p class="text-lg text-gray-600 mb-6">
+                    Dieser Leitfaden zeigt dir, wie du Skiru selbst hostest. Ob lokal für die Entwicklung oder in der Production — alle Schritte sind dokumentiert.
+                </p>
+            </section>
+
+            <!-- Prerequisites -->
+            <section id="prerequisites" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Voraussetzungen</h2>
+                <p class="text-gray-600 mb-4">Stelle sicher, dass folgende Tools installiert sind:</p>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>Node.js 22+</strong> — Download von <a href="https://nodejs.org" class="text-brand-600 hover:underline">nodejs.org</a></span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>Docker</strong> — Download von <a href="https://docker.com" class="text-brand-600 hover:underline">docker.com</a></span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>Supabase CLI</strong> — Installiert über npm oder brew</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>Git</strong> — Zum Clonen des Repositories</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Installation -->
+            <section id="installation" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Installation</h2>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Repository klonen und Dependencies installieren</h3>
+                <div class="code-block mb-6">git clone https://github.com/schwarzbr0t/skiru.git
+cd skiru
+npm install</div>
+
+                <p class="text-gray-600 mb-4">
+                    Nachdem npm install abgeschlossen ist, sind alle Node.js Dependencies installiert und du kannst mit dem Supabase Setup beginnen.
+                </p>
+            </section>
+
+            <!-- Supabase Setup -->
+            <section id="supabase" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Supabase Setup</h2>
+
+                <h3 id="supabase-cli" class="text-xl font-semibold text-gray-800 mb-4">Supabase CLI installieren</h3>
+                <p class="text-gray-600 mb-4">Installiere die Supabase CLI global auf deinem System:</p>
+                <div class="code-block mb-6">npm install -g supabase</div>
+
+                <p class="text-gray-600 mb-4">Verifiziere die Installation:</p>
+                <div class="code-block mb-6">supabase --version</div>
+
+                <h3 id="supabase-start" class="text-xl font-semibold text-gray-800 mb-4">Lokale Supabase starten</h3>
+                <p class="text-gray-600 mb-4">
+                    Starte eine lokale Instanz von Supabase mit allen Services (PostgreSQL, Auth, Storage, Realtime):
+                </p>
+                <div class="code-block mb-6">npx supabase start</div>
+
+                <p class="text-gray-600 mb-4">
+                    Dies startet folgende Services auf ihren Standard-Ports:
+                </p>
+                <ul class="space-y-2 text-gray-700 mb-6">
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>API</strong> — http://localhost:54330</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>Database (PostgreSQL)</strong> — localhost:54322</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>Auth</strong> — Integriert in API</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>Realtime</strong> — WebSocket für Live-Updates</span>
+                    </li>
+                </ul>
+
+                <h3 id="migrations" class="text-xl font-semibold text-gray-800 mb-4">Migrationen anwenden</h3>
+                <p class="text-gray-600 mb-4">
+                    Wende alle Datenbank-Migrationen an, um das Schema zu erstellen:
+                </p>
+                <div class="code-block mb-6">npx supabase db reset</div>
+
+                <p class="text-gray-600 mb-4">
+                    Dies führt alle Migrationen aus der <code class="bg-gray-100 px-2 py-1 rounded text-sm">supabase/migrations/</code> aus:
+                </p>
+                <ul class="space-y-2 text-gray-700 mb-6">
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>initial_schema</strong> — Tabellen und Strukturen</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>roles</strong> — RBAC-Rollen und Permissions</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>manager_structure</strong> — Manager-Hierarchie-Tabellen</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-600 mr-3 font-bold">•</span>
+                        <span><strong>certificates</strong> — Zertifikats-Tabellen</span>
+                    </li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Seed Data (optional)</h3>
+                <p class="text-gray-600 mb-4">
+                    Laden optional Test-Daten:
+                </p>
+                <div class="code-block mb-6">npx supabase db reset --seed</div>
+
+                <p class="text-gray-600 mb-4">
+                    Dies führt die seed.sql Datei aus und füllt die Datenbank mit Test-Daten für die Entwicklung.
+                </p>
+            </section>
+
+            <!-- Environment Variables -->
+            <section id="env-vars" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Umgebungsvariablen</h2>
+
+                <p class="text-gray-600 mb-4">
+                    Erstelle eine <code class="bg-gray-100 px-2 py-1 rounded text-sm">.env.local</code> Datei im Root-Verzeichnis:
+                </p>
+                <div class="code-block mb-6">VITE_SUPABASE_URL=http://localhost:54330
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</div>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Anon Key auslesen</h3>
+                <p class="text-gray-600 mb-4">
+                    Nach <code class="bg-gray-100 px-2 py-1 rounded text-sm">npx supabase start</code>, zeige den Status mit:
+                </p>
+                <div class="code-block mb-6">npx supabase status</div>
+
+                <p class="text-gray-600 mb-4">
+                    Die Ausgabe zeigt alle lokalen URLs und Keys:
+                </p>
+                <div class="code-block mb-6">API URL: http://localhost:54330
+anon key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi...
+service_role key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi...</div>
+
+                <p class="text-gray-600 mb-4">
+                    Kopiere die anon key in deine <code class="bg-gray-100 px-2 py-1 rounded text-sm">.env.local</code>.
+                </p>
+
+                <div class="bg-brand-50 border border-brand-200 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-brand-900 mb-2">Wichtig: Env Vars in der Version Control</h4>
+                    <p class="text-brand-800 text-sm">
+                        Füge <code class="bg-white px-1 py-0.5 rounded text-xs">.env.local</code> zur <code class="bg-white px-1 py-0.5 rounded text-xs">.gitignore</code> hinzu, um lokale Keys zu schützen. Die anon key ist für öffentliche Use Cases sicher, aber die service_role key darf niemals committed werden.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Development -->
+            <section id="development" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Entwicklung</h2>
+
+                <p class="text-gray-600 mb-4">
+                    Starte den Vite Dev Server:
+                </p>
+                <div class="code-block mb-6">npm run dev</div>
+
+                <p class="text-gray-600 mb-4">
+                    Die App öffnet sich automatisch unter:
+                </p>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                    <p class="text-gray-700 font-semibold">http://localhost:5173</p>
+                </div>
+
+                <p class="text-gray-600 mb-4">
+                    Der Server hot-reloaded bei Änderungen. Stelle sicher, dass deine <code class="bg-gray-100 px-2 py-1 rounded text-sm">.env.local</code> korrekt konfiguriert ist, damit die App sich mit der lokalen Supabase verbindet.
+                </p>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">TypeScript & Linting</h3>
+                <p class="text-gray-600 mb-4">Starte einen Typ-Check:</p>
+                <div class="code-block mb-6">npm run type-check</div>
+
+                <p class="text-gray-600 mb-4">Starte einen Linting-Check:</p>
+                <div class="code-block mb-6">npm run lint</div>
+            </section>
+
+            <!-- Docker Deployment -->
+            <section id="docker" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Docker Deployment</h2>
+
+                <p class="text-gray-600 mb-6">
+                    Für Production oder kontainerisierte Entwicklung, nutze Docker.
+                </p>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Build & Run</h3>
+
+                <p class="text-gray-600 mb-4">
+                    Stelle sicher, dass Supabase lokal läuft:
+                </p>
+                <div class="code-block mb-6">npx supabase start</div>
+
+                <p class="text-gray-600 mb-4">
+                    Dann baue und starte den Docker Container:
+                </p>
+                <div class="code-block mb-6">docker compose up --build</div>
+
+                <p class="text-gray-600 mb-6">
+                    Die App ist verfügbar unter: <span class="font-semibold">http://localhost:3000</span>
+                </p>
+
+                <h3 id="dockerfile" class="text-lg font-semibold text-gray-800 mb-4">Dockerfile erklärt</h3>
+                <p class="text-gray-600 mb-4">
+                    Das Dockerfile nutzt ein Multi-Stage Build für eine optimierte Produktion:
+                </p>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-gray-800 mb-3">Stage 1: Builder (node:22-alpine)</h4>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Kopiert package.json und installiert Dependencies</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Kompiliert React + TypeScript mit Vite</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Erstellt optimierte dist/ mit Static Assets</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-gray-800 mb-3">Stage 2: Runtime (nginx:alpine)</h4>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Kopiert nur die dist/ aus Stage 1</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Dient Files mit Nginx (Web Server)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Minimales Image (~200MB statt 500MB+)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Port 80 exposed für HTTP</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3 id="docker-compose" class="text-lg font-semibold text-gray-800 mb-4">Docker Compose Networking</h3>
+                <p class="text-gray-600 mb-4">
+                    Die docker-compose.yml verbindet die App mit Supabase:
+                </p>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-gray-800 mb-3">Network Setup</h4>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Verwendet <code class="bg-white px-1 py-0.5 rounded text-xs">supabase_network_skiru</code> Custom Network</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>Ermöglicht Service-zu-Service Kommunikation über Service-Namen</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <span>App Umgebung setzt <code class="bg-white px-1 py-0.5 rounded text-xs">VITE_SUPABASE_URL</code> basierend auf Docker Netzwerk-Host</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="code-block mb-6">version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_SUPABASE_URL=http://host.docker.internal:54330
+    networks:
+      - supabase_network_skiru
+
+networks:
+  supabase_network_skiru:
+    external: true</div>
+
+                <p class="text-gray-600 mb-4">
+                    <strong>Wichtig:</strong> Das externe Netzwerk <code class="bg-gray-100 px-2 py-1 rounded text-sm">supabase_network_skiru</code> wird von Supabase erstellt, wenn <code class="bg-gray-100 px-2 py-1 rounded text-sm">npx supabase start</code> läuft.
+                </p>
+            </section>
+
+            <!-- Production Supabase -->
+            <section id="production" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Production Supabase</h2>
+
+                <p class="text-gray-600 mb-4">
+                    Für Production, nutze einen gehosteten Supabase Project.
+                </p>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Neuen Supabase Project erstellen</h3>
+                <ol class="space-y-3 text-gray-700 mb-6">
+                    <li class="flex items-start">
+                        <span class="bg-brand-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mr-3 flex-shrink-0">1</span>
+                        <span>Gehe zu <a href="https://supabase.com" class="text-brand-600 hover:underline">supabase.com</a> und erstelle einen Account</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="bg-brand-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mr-3 flex-shrink-0">2</span>
+                        <span>Erstelle einen neuen Project (z.B. "skiru-prod")</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="bg-brand-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mr-3 flex-shrink-0">3</span>
+                        <span>Notiere die Project Ref (z.B. "abcdefg1234567")</span>
+                    </li>
+                </ol>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Project linken</h3>
+                <p class="text-gray-600 mb-4">
+                    Verbinde dein lokales Projekt mit dem Production Project:
+                </p>
+                <div class="code-block mb-6">npx supabase link --project-ref YOUR_PROJECT_REF</div>
+
+                <p class="text-gray-600 mb-4">
+                    Du wirst aufgefordert, dich zu authentifizieren und dein Passwort einzugeben.
+                </p>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Migrationen pushen</h3>
+                <p class="text-gray-600 mb-4">
+                    Wende alle lokalen Migrationen auf Production an:
+                </p>
+                <div class="code-block mb-6">npx supabase db push</div>
+
+                <p class="text-gray-600 mb-4">
+                    Dies erstellt alle Tabellen, Rollen und Constraints im Production Database.
+                </p>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Production Environment Variables</h3>
+                <p class="text-gray-600 mb-4">
+                    Aktualisiere deine <code class="bg-gray-100 px-2 py-1 rounded text-sm">.env.production</code>:
+                </p>
+                <div class="code-block mb-6">VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</div>
+
+                <p class="text-gray-600 mb-4">
+                    Finde diese Keys im Supabase Dashboard unter Settings → API.
+                </p>
+
+                <div class="bg-brand-50 border border-brand-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-brand-900 mb-2">Sicherheit</h4>
+                    <p class="text-brand-800 text-sm">
+                        Nutze Environment Variables vom Hosting Provider (Vercel, Railway, etc.) für Production Keys. Speichere niemals Production Keys in Git oder Quellcode.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Configuration -->
+            <section id="configuration" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Konfiguration</h2>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">supabase/config.toml</h3>
+                <p class="text-gray-600 mb-4">
+                    Die <code class="bg-gray-100 px-2 py-1 rounded text-sm">supabase/config.toml</code> konfiguriert das lokale Supabase Setup:
+                </p>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                    <h4 class="font-semibold text-gray-800 mb-3">Wichtige Einstellungen</h4>
+                    <ul class="space-y-3 text-gray-700 text-sm">
+                        <li class="flex items-start">
+                            <span class="font-mono text-brand-600 mr-3">project_id</span>
+                            <span>Eindeutige Projekt-ID ("skiru")</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-mono text-brand-600 mr-3">api_port</span>
+                            <span>Port für Supabase API (54330)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-mono text-brand-600 mr-3">db_port</span>
+                            <span>Port für PostgreSQL (54322)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-mono text-brand-600 mr-3">auth.site_url</span>
+                            <span>Redirect URL nach Auth (http://localhost:5173)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-mono text-brand-600 mr-3">auth.additional_redirect_urls</span>
+                            <span>Zusätzliche erlaubte Redirect URLs</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <p class="text-gray-600 mb-4">
+                    Beispiel Auszug:
+                </p>
+                <div class="code-block mb-6">[project]
+project_id = "skiru"
+region = "us-east-1"
+
+[api]
+port = 54330
+schemas = ["public", "storage", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/auth/callback"]
+enable_signup = true</div>
+            </section>
+
+            <!-- API Reference -->
+            <section id="api-reference" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">API Referenz</h2>
+
+                <div class="bg-brand-50 border border-brand-200 rounded-lg p-6">
+                    <p class="text-gray-700 mb-2">
+                        Die detaillierte API Dokumentation ist in Arbeit.
+                    </p>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Besuche die Supabase API Docs für Dokumentation zum Realtime, Auth und Storage.
+                    </p>
+                    <a href="https://supabase.com/docs/guides/api" class="inline-block text-brand-600 hover:text-brand-700 font-semibold">
+                        Supabase API Dokumentation →
+                    </a>
+                </div>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 mt-8">Base API URL</h3>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                    <p class="font-mono text-gray-700">http://localhost:54330</p>
+                    <p class="text-sm text-gray-600 mt-2">(Development)</p>
+                </div>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">HTTP Headers</h3>
+                <div class="code-block mb-6">Authorization: Bearer [ANON_KEY]
+Content-Type: application/json</div>
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Database Tables</h3>
+                <p class="text-gray-600 mb-4">
+                    Verfügbare Tabellen sind über die Supabase CLI erreichbar oder mit SQL:
+                </p>
+                <div class="code-block mb-6">SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public';</div>
+            </section>
+
+            <!-- Troubleshooting -->
+            <section id="troubleshooting" class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Fehlerbehebung</h2>
+
+                <div class="space-y-8">
+                    <!-- Port Conflict -->
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Port bereits in Verwendung</h3>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Problem:</strong> "Address already in use" Fehler beim Starten von Supabase oder Dev Server
+                        </p>
+                        <p class="text-gray-600 mb-3">
+                            <strong>Lösung:</strong> Stoppe andere Prozesse, die den Port verwenden:
+                        </p>
+                        <div class="code-block mb-4">
+# Finde den Prozess, der Port 54330 nutzt
+lsof -i :54330
+
+# Oder verwende einen anderen Port in config.toml
+# Ändere api.port = 54331 und aktualisiere .env.local</div>
+                        <p class="text-gray-600 text-sm">
+                            Alternativ stoppe alle laufenden Supabase Container:
+                        </p>
+                        <div class="code-block">npx supabase stop</div>
+                    </div>
+
+                    <!-- Network Error -->
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Network Error beim Verbinden zu Supabase</h3>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Problem:</strong> "Failed to fetch from Supabase" oder "ECONNREFUSED"
+                        </p>
+                        <p class="text-gray-600 mb-3">
+                            <strong>Lösung:</strong> Verifiziere, dass Supabase läuft:
+                        </p>
+                        <div class="code-block mb-4">npx supabase status</div>
+                        <p class="text-gray-600 mb-3">
+                            Stelle sicher, dass .env.local die richtige URL hat:
+                        </p>
+                        <div class="code-block">VITE_SUPABASE_URL=http://localhost:54330</div>
+                    </div>
+
+                    <!-- Migration Failure -->
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Migration schlägt fehl</h3>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Problem:</strong> "Migration file not found" oder SQL Fehler
+                        </p>
+                        <p class="text-gray-600 mb-3">
+                            <strong>Lösung:</strong> Stelle sicher, dass die Struktur korrekt ist:
+                        </p>
+                        <div class="code-block mb-4">supabase/
+  migrations/
+    20240101000000_initial_schema.sql
+    20240101000001_roles.sql
+    20240101000002_manager_structure.sql
+    20240101000003_certificates.sql</div>
+                        <p class="text-gray-600 mb-3">
+                            Setze die Datenbank zurück und erneut:
+                        </p>
+                        <div class="code-block">npx supabase db reset --debug</div>
+                    </div>
+
+                    <!-- Docker Build Failure -->
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Docker Build schlägt fehl</h3>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Problem:</strong> "npm install" or "npm run build" schlägt im Container fehl
+                        </p>
+                        <p class="text-gray-600 mb-3">
+                            <strong>Lösung:</strong> Stelle sicher, dass:
+                        </p>
+                        <ul class="space-y-2 text-gray-700 mb-4">
+                            <li class="flex items-start">
+                                <span class="text-brand-600 mr-2">•</span>
+                                <span>package.json und package-lock.json committed sind</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand-600 mr-2">•</span>
+                                <span>Docker Daemon läuft: <code class="bg-gray-100 px-1 py-0.5 rounded text-xs">docker ps</code></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand-600 mr-2">•</span>
+                                <span>Genug freier Speicherplatz vorhanden ist</span>
+                            </li>
+                        </ul>
+                        <p class="text-gray-600 mb-3">
+                            Löscht den Cache und rebuildet:
+                        </p>
+                        <div class="code-block">docker compose down
+docker system prune
+docker compose up --build</div>
+                    </div>
+
+                    <!-- Auth Issues -->
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Auth funktioniert nicht</h3>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Problem:</strong> Login schlägt fehl oder Session wird nicht gespeichert
+                        </p>
+                        <p class="text-gray-600 mb-3">
+                            <strong>Lösung:</strong> Überprüfe config.toml Auth-Einstellungen:
+                        </p>
+                        <div class="code-block mb-4">[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/auth/callback"]
+enable_signup = true</div>
+                        <p class="text-gray-600 mb-3">
+                            Stelle sicher, dass der Redirect URL nach dem Login korrekt ist und Browser Cookies aktiviert sind.
+                        </p>
+                    </div>
+
+                    <!-- Logs anschauen -->
+                    <div class="border border-gray-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Logs für Debugging</h3>
+                        <p class="text-gray-600 mb-4">
+                            Schaue in die Supabase Logs:
+                        </p>
+                        <div class="code-block mb-4">npx supabase logs --follow</div>
+                        <p class="text-gray-600 mb-3">
+                            Oder Docker Logs:
+                        </p>
+                        <div class="code-block">docker compose logs -f app</div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-50 border border-brand-200 rounded-lg p-4 mt-8">
+                    <h4 class="font-semibold text-brand-900 mb-2">Support & Community</h4>
+                    <p class="text-brand-800 text-sm mb-3">
+                        Für weitere Hilfe, besuche:
+                    </p>
+                    <ul class="space-y-2 text-sm text-brand-800">
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <a href="https://supabase.com/docs" class="hover:underline">Supabase Dokumentation</a>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <a href="https://github.com/schwarzbr0t/skiru/issues" class="hover:underline">GitHub Issues</a>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-600 mr-2">→</span>
+                            <a href="https://discord.supabase.com" class="hover:underline">Supabase Discord Community</a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="font-bold text-white mb-4">Produkt</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="features.html" class="hover:text-white transition">Features</a></li>
+                        <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="changelog.html" class="hover:text-white transition">Changelog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">Ressourcen</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="docs.html" class="hover:text-white transition">Dokumentation</a></li>
+                        <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">API Docs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">Unternehmen</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="about.html" class="hover:text-white transition">Über uns</a></li>
+                        <li><a href="#" class="hover:text-white transition">Kontakt</a></li>
+                        <li><a href="#" class="hover:text-white transition">Impressum</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">Rechtlich</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Datenschutz</a></li>
+                        <li><a href="#" class="hover:text-white transition">Bedingungen</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sicherheit</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8">
+                <p class="text-center text-sm">
+                    &copy; 2026 Skiru. Alle Rechte vorbehalten.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sidebar link active state
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

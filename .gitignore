@@ -1,0 +1,70 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Superpowers brainstorm sessions
+.superpowers/
+
+# Git worktrees
+.worktrees/
+
+# Debug artifacts
+debug-*
+e2e-test.*
+
+# OMC orchestration state
+.omc/
+
+# Supabase local env
+supabase/.env
+
+# Screenshots (root only, not docs/screenshots)
+/screenshots/
+.auth-state.json
+
+# Playwright artifacts
+.playwright-mcp/
+test-results/
+
+# Dev screenshots in root
+/audit-*.png
+/design-*.png
+/domains-*.png
+/employee-*.png
+/final-*.png
+/new-*.png
+/roles-*.png
+/skills-*.png

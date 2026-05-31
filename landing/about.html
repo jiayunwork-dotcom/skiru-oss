@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über Skiru - Transparente Talentvisibilität</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+    <!-- Navbar -->
+    <nav class="border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-brand-600">Skiru</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-brand-600 transition">Startseite</a>
+                    <a href="features.html" class="text-gray-700 hover:text-brand-600 transition">Features</a>
+                    <a href="pricing.html" class="text-gray-700 hover:text-brand-600 transition">Preise</a>
+                    <a href="docs.html" class="text-gray-700 hover:text-brand-600 transition">Dokumentation</a>
+                    <a href="blog.html" class="text-gray-700 hover:text-brand-600 transition">Blog</a>
+                    <a href="changelog.html" class="text-gray-700 hover:text-brand-600 transition">Changelog</a>
+                    <a href="about.html" class="text-brand-600 font-medium">Über uns</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-700 hover:text-brand-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-brand-50 to-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6">Über Skiru</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Transparente Talentvisibilität für moderne Organisationen. Wir bauen das offene System für Skill-Management.
+            </p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Unsere Mission</h2>
+            <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+                <p>
+                    Wir haben Skiru gegründet, weil wir ein Problem gesehen haben, das in fast jeder Organisation existiert:
+                    <strong>Niemand weiß wirklich, welche Fähigkeiten die Mitarbeiter haben.</strong>
+                </p>
+                <p>
+                    Spreadsheets, die niemand aktualisiert. Wissensilos, die in Abteilungen entstehen. Talente, die übersehen werden.
+                    Projekte, bei denen die perfekte Person im Unternehmen existiert, aber niemand sie findet. Das ist verschwendetes Potenzial
+                    auf systemer Ebene.
+                </p>
+                <p>
+                    Skiru schafft Klarheit. Mit unserem Open-Source-System wird Skill-Transparenz zur Normalität — nicht zu etwas,
+                    das extra kostet oder externe Abhängigkeiten mit sich bringt. Wir glauben, dass jede Organisation die volle Kontrolle
+                    über ihre Talentdaten haben sollte.
+                </p>
+                <p>
+                    Das ist nicht nur Software. Das ist eine neue Art, über Talente in Organisationen zu denken.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Source Philosophy -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Offene Source, offene Gedanken</h2>
+            <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+                <p>
+                    Open Source ist nicht nur unsere Technologie-Wahl — es ist unsere Philosophie. Wie n8n und andere zukunftsweisende
+                    Plattformen zeigen, ist ein vibrierendes Open-Source-Ökosystem die Grundlage für wirklich transformative Software.
+                </p>
+                <p>
+                    <strong>Der Kern von Skiru ist und bleibt kostenlos.</strong> Jede Organisation kann Skiru selbst hosten,
+                    erweitern und an ihre Bedürfnisse anpassen. Keine versteckten Kosten. Keine Vendor Lock-in. Keine überraschenden Limits.
+                </p>
+                <p>
+                    Transparenz ist unser Versprechen. Der Code ist öffentlich. Die Roadmap ist öffentlich. Die Diskussionen sind öffentlich.
+                    Wir glauben, dass die beste Software gemeinsam mit der Community entsteht — nicht gegen sie.
+                </p>
+                <p>
+                    Gleichzeitig ist Nachhaltigkeit wichtig. Deshalb bieten wir optional Premium-Services für Unternehmen, die nicht selbst hosten
+                    möchten oder erweiterte Funktionen benötigen. So können wir vollständig fokussiert auf die Gemeinschaft arbeiten.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Unser Geschäftsmodell</h2>
+            <p class="text-lg text-gray-700 mb-12 leading-relaxed">
+                Wir glauben an Transparenz — auch bei Geld. Hier ist exakt, wie Skiru nachhaltig bleibt:
+            </p>
+
+            <div class="space-y-8">
+                <div class="border-l-4 border-brand-500 pl-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Community Edition</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Kostenlos für immer. Selbst gehostet. Vollständig funktionsfähig für Teams bis ~50 Personen.
+                        Das ist der Kern, der Herz von Skiru. Dies werden wir niemals abbauen oder einschränken.
+                    </p>
+                </div>
+
+                <div class="border-l-4 border-brand-500 pl-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Cloud Pro</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Für Teams, die nicht selbst hosten möchten. Managed Hosting, automatische Backups, Updates ohne Kopfschmerzen.
+                        Perfekt für Unternehmen, die ihre Energie auf das Skill-Management konzentrieren möchten, nicht auf die Infrastruktur.
+                    </p>
+                </div>
+
+                <div class="border-l-4 border-brand-500 pl-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Enterprise</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Für große Organisationen mit Compliance-Anforderungen. SSO, Advanced Permissions, Audit Logs, SLA-Support.
+                        Maßgeschneiderte Lösungen für komplexe Anforderungen.
+                    </p>
+                </div>
+
+                <div class="border-l-4 border-brand-500 pl-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Add-ons & Integrationen</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Premium-Erweiterungen für spezifische Use Cases. Integrations-Pakete für SAP, HR-Systeme, etc.
+                        Optionale Services, die echten Wert bringen, ohne dass jeder sie zahlen muss.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 p-6 bg-blue-50 rounded-lg border border-brand-200">
+                <p class="text-gray-800 leading-relaxed">
+                    <strong>Das ist fair.</strong> Kleine Teams zahlen wenig. Große Unternehmen zahlen basierend auf Wert.
+                    Und die Community — das Rückgrat von Open Source — bleibt immer frei. Das ist der einzige Weg,
+                    wie wir das bauen würden.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">Das Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-brand-400 flex items-center justify-center">
+                        <span class="text-3xl font-bold text-white">MK</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Mila Keller</h3>
+                    <p class="text-brand-600 font-medium mb-3">Gründerin & CEO</p>
+                    <p class="text-sm text-gray-600">
+                        Ehemalige HR-Direktorin. Leidenschaftlich über Talententwicklung und transparente Systeme.
+                    </p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-blue-400 flex items-center justify-center">
+                        <span class="text-3xl font-bold text-white">JP</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Jakob Pfeiffer</h3>
+                    <p class="text-brand-600 font-medium mb-3">CTO & Lead Developer</p>
+                    <p class="text-sm text-gray-600">
+                        Stack-Overflow Moderator. Experte für verteilte Systeme und Open-Source-Architektur.
+                    </p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-indigo-400 flex items-center justify-center">
+                        <span class="text-3xl font-bold text-white">SR</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Sarah Richter</h3>
+                    <p class="text-brand-600 font-medium mb-3">Product & Design</p>
+                    <p class="text-sm text-gray-600">
+                        Designerin mit 10 Jahren Enterprise-SaaS-Erfahrung. Fokus auf User Experience und Intuition.
+                    </p>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-cyan-400 flex items-center justify-center">
+                        <span class="text-3xl font-bold text-white">TM</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Thomas Müller</h3>
+                    <p class="text-brand-600 font-medium mb-3">Community & Growth</p>
+                    <p class="text-sm text-gray-600">
+                        Community Builder. Koordiniert Open-Source-Beiträge und Partnerschaften weltweit.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">Kontaktieren Sie uns</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Nachricht senden</h3>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition"
+                                placeholder="Ihr Name"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-Mail</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition"
+                                placeholder="name@beispiel.de"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Betreff</label>
+                            <select
+                                id="subject"
+                                name="subject"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition"
+                            >
+                                <option value="">Wählen Sie ein Thema</option>
+                                <option value="sales">Verkauf & Preise</option>
+                                <option value="support">Technischer Support</option>
+                                <option value="partnership">Partnerschaft</option>
+                                <option value="feature">Feature-Anfrage</option>
+                                <option value="bug">Bug-Bericht</option>
+                                <option value="other">Sonstiges</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Nachricht</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition"
+                                placeholder="Ihre Nachricht..."
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="w-full bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg transition"
+                        >
+                            Nachricht senden
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">Alternative Kontaktmethoden</h3>
+
+                        <div class="space-y-6">
+                            <!-- Email -->
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-500">E-Mail</p>
+                                    <a href="mailto:hello@skiru.io" class="text-lg text-gray-900 hover:text-brand-600 transition">
+                                        hello@skiru.io
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- GitHub -->
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-brand-600" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-500">GitHub Issues</p>
+                                    <a href="https://github.com/schwarzbr0t/skiru" class="text-lg text-gray-900 hover:text-brand-600 transition">
+                                        github.com/schwarzbr0t/skiru
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Discord -->
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-brand-600" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20.317 4.3671a19.8062 19.8062 0 00-4.8851-1.5152.074.074 0 00-.0784.0336c-.211.3755-.444.8649-.607 1.255a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.255.077.077 0 00-.0785-.0336 19.7355 19.7355 0 00-4.8854 1.5152.07.07 0 00-.0329.0288C.5884 9.75.3582 15.0055 1.192 20.126a.08.08 0 00.031.0555 19.9354 19.9354 0 005.993 3.03.078.078 0 00.084-.028 14.975 14.975 0 001.038-1.697.074.074 0 00-.041-.104 13.091 13.091 0 01-1.872-.892.075.075 0 01-.008-.125 10.254 10.254 0 00.372-.294.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.098.246.198.373.295a.075.075 0 01-.006.125 12.265 12.265 0 01-1.873.892.075.075 0 00-.041.105c.36.583.711 1.195 1.037 1.697a.079.079 0 00.084.028 19.963 19.963 0 006.002-3.03.077.077 0 00.032-.0555c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.0288zM8.02 17.982c-1.184 0-2.157-1.089-2.157-2.423 0-1.333.948-2.423 2.157-2.423 1.21 0 2.176 1.09 2.157 2.423 0 1.334-.948 2.423-2.157 2.423zm7.975 0c-1.183 0-2.157-1.089-2.157-2.423 0-1.333.955-2.423 2.157-2.423 1.21 0 2.176 1.09 2.157 2.423 0 1.334-.946 2.423-2.157 2.423z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-500">Discord Community</p>
+                                    <a href="https://discord.gg/skiru" class="text-lg text-gray-900 hover:text-brand-600 transition">
+                                        discord.gg/skiru
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Office Location -->
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-500">Büro</p>
+                                    <div class="text-gray-900">
+                                        <p class="text-lg">Skiru GmbH</p>
+                                        <p>Technologiepark 42</p>
+                                        <p>80939 München, Deutschland</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Skiru</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="index.html" class="hover:text-brand-600 transition">Startseite</a></li>
+                        <li><a href="features.html" class="hover:text-brand-600 transition">Features</a></li>
+                        <li><a href="pricing.html" class="hover:text-brand-600 transition">Preise</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Ressourcen</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="docs.html" class="hover:text-brand-600 transition">Dokumentation</a></li>
+                        <li><a href="blog.html" class="hover:text-brand-600 transition">Blog</a></li>
+                        <li><a href="changelog.html" class="hover:text-brand-600 transition">Changelog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Community</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="https://github.com/schwarzbr0t/skiru" class="hover:text-brand-600 transition">GitHub</a></li>
+                        <li><a href="https://discord.gg/skiru" class="hover:text-brand-600 transition">Discord</a></li>
+                        <li><a href="about.html" class="hover:text-brand-600 transition">Über uns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Rechtliches</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#datenschutz" class="hover:text-brand-600 transition">Datenschutz</a></li>
+                        <li><a href="#impressum" class="hover:text-brand-600 transition">Impressum</a></li>
+                        <li><a href="#agb" class="hover:text-brand-600 transition">AGB</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-600 mb-4 md:mb-0">
+                    © 2026 Skiru. Alle Rechte vorbehalten. Lizenziert unter der AGPL-3.0.
+                </p>
+                <p class="text-sm text-gray-600">
+                    Gebaut mit <span class="text-brand-600">❤</span> für Transparenz und Talentvisibilität
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

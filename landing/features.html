@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — Skiru</title>
+  <meta name="description" content="Entdecke alle Features von Skiru: Skill-Matrix, Gap-Analyse, Team-Management, Reports & Analytics, flexible Skill-Schemas und mehr." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #f0fdf4 100%); }
+    .feature-card { transition: all 0.2s ease; }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+    .feature-icon { transition: all 0.3s ease; }
+    .feature-card:hover .feature-icon { transform: scale(1.05); }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-white/80 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+          </svg>
+        </div>
+        <span class="text-lg font-bold text-gray-900">Skiru</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <a href="features.html" class="hover:text-gray-900 transition text-brand-600 font-semibold">Features</a>
+        <a href="pricing.html" class="hover:text-gray-900 transition">Pricing</a>
+        <a href="docs.html" class="hover:text-gray-900 transition">Docs</a>
+        <a href="blog.html" class="hover:text-gray-900 transition">Blog</a>
+        <a href="changelog.html" class="hover:text-gray-900 transition">Changelog</a>
+        <a href="about.html" class="hover:text-gray-900 transition">About</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/schwarzbr0t/skiru" target="_blank" class="hidden sm:flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="pricing.html" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+          Jetzt starten
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="gradient-bg pt-32 pb-16 lg:pt-40 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight">
+          Umfassendes<br />
+          <span class="text-brand-600">Skill-Management</span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
+          Alle Features, die du brauchst, um Kompetenzen deines Teams zu verstehen, zu entwickeln und strategisch einzusetzen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CORE FEATURES ============ -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+
+        <!-- Feature 1: Skill-Matrix -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-8 border border-gray-200 hover:border-brand-300">
+          <div class="feature-icon mb-6 inline-flex w-14 h-14 bg-blue-100 rounded-xl items-center justify-center">
+            <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-6 0a2 2 0 00-2 2v.5M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Skill-Matrix</h3>
+          <p class="text-gray-600 mb-6">
+            Visualisiere alle Kompetenzen deines Teams in einer interaktiven Matrix. Erkenne Muster und Stärken auf einen Blick.
+          </p>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Interaktive Matrix-Ansicht</strong> für intuitive Navigation</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Filtern nach Team, Abteilung und Level</strong> in Echtzeit</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Benutzerdefinierte Skill-Kategorien</strong> erstellen</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Drag-and-Drop Organisieren</strong> <span class="text-amber-600 text-xs font-bold">COMING SOON</span> für schnelle Updates</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Feature 2: Gap-Analyse -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-8 border border-gray-200 hover:border-brand-300">
+          <div class="feature-icon mb-6 inline-flex w-14 h-14 bg-green-100 rounded-xl items-center justify-center">
+            <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Gap-Analyse</h3>
+          <p class="text-gray-600 mb-6">
+            Identifiziere automatisch Skill-Lücken zwischen Ist-Zustand und Anforderungen. Priorisiere Weiterbildungsmaßnahmen gezielt.
+          </p>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Automatische Gap-Erkennung</strong> durch intelligente Algorithmen</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Soll-vs-Ist Vergleiche</strong> für klare Übersicht</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Priorisierte Empfehlungen</strong> für Trainingsmaßnahmen</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Visuelle Gap-Reports</strong> zum Teilen mit Stakeholdern</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Feature 3: Team-Management -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-8 border border-gray-200 hover:border-brand-300">
+          <div class="feature-icon mb-6 inline-flex w-14 h-14 bg-purple-100 rounded-xl items-center justify-center">
+            <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-2a6 6 0 0112 0v2zm0 0h6v-2a6 6 0 00-9-5.63" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Team-Management</h3>
+          <p class="text-gray-600 mb-6">
+            Organisiere dein Unternehmen nach Teams und Abteilungen. Vergleiche Kompetenzen abteilungsübergreifend.
+          </p>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Hierarchische Team-Strukturen</strong> abbilden</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Team-Skill-Übersichten</strong> auf einen Blick</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Abteilungsübergreifende Vergleiche</strong> durchführen</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Rollenbasierte Zugriffskontrolle</strong> (RBAC)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Feature 4: Reports & Analytics -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-8 border border-gray-200 hover:border-brand-300">
+          <div class="feature-icon mb-6 inline-flex w-14 h-14 bg-orange-100 rounded-xl items-center justify-center">
+            <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Reports & Analytics</h3>
+          <p class="text-gray-600 mb-6">
+            Gewinne Insights aus deinen Kompetenz-Daten. Exportiere Reports und erstelle benutzerdefinierte Dashboards.
+          </p>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Skill-Verteilungs-Diagramme</strong> visualisieren</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Trend-Analysen</strong> <span class="text-amber-600 text-xs font-bold">COMING SOON</span> über Zeit hinweg</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Export-Optionen</strong> (PDF <span class="text-amber-600 text-xs font-bold">COMING SOON</span>, Excel <span class="text-amber-600 text-xs font-bold">COMING SOON</span>, CSV)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Benutzerdefinierte Dashboards</strong> <span class="text-amber-600 text-xs font-bold">COMING SOON</span> erstellen</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Feature 5: Flexible Skill Schema -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-8 border border-gray-200 hover:border-brand-300">
+          <div class="feature-icon mb-6 inline-flex w-14 h-14 bg-pink-100 rounded-xl items-center justify-center">
+            <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Flexible Skill-Schemas</h3>
+          <p class="text-gray-600 mb-6">
+            Konfiguriere Skill-Kategorien, Bewertungsskalen und Kriterien nach deinen Anforderungen.
+          </p>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Benutzerdefinierte Kategorien</strong> definieren</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Konfigurierbare Bewertungsstufen</strong> (1-5, Anfänger-Experte, etc.)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Benutzerdefinierte Bewertungskriterien</strong> setzen</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Import/Export</strong> <span class="text-amber-600 text-xs font-bold">COMING SOON</span> von Konfigurationen</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Feature 6: API & Integrations -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-8 border border-gray-200 hover:border-brand-300">
+          <div class="feature-icon mb-6 inline-flex w-14 h-14 bg-indigo-100 rounded-xl items-center justify-center">
+            <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">API & Integrationen <span class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full ml-1">COMING SOON</span></h3>
+          <p class="text-gray-600 mb-6">
+            Integriere Skiru in dein bestehendes Tech-Stack. Volle REST API für unbegrenzte Möglichkeiten.
+          </p>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Volle REST API</strong> mit umfassender Dokumentation</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>Webhook-Support</strong> für Echtzeit-Integration</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>HR-System-Konnektoren</strong> (HRIS, Workday, etc.)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong>LMS-Integration</strong> für Lernplattformen</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECHNICAL HIGHLIGHTS ============ -->
+  <section class="py-20 lg:py-28 bg-gradient-to-br from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Technische Highlights</h2>
+        <p class="text-lg text-gray-600">Gebaut mit modernen, bewährten Technologien für Stabilität und Skalierbarkeit</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-white rounded-xl p-8 border border-gray-200 text-center">
+          <div class="inline-flex w-12 h-12 bg-blue-100 rounded-lg items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">React + TypeScript</h3>
+          <p class="text-sm text-gray-600">Moderne Frontend-Entwicklung mit vollständiger Typsicherheit</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 border border-gray-200 text-center">
+          <div class="inline-flex w-12 h-12 bg-purple-100 rounded-lg items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">Vite</h3>
+          <p class="text-sm text-gray-600">Blitzschnelles Build-Tool für schnelle Entwicklung</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 border border-gray-200 text-center">
+          <div class="inline-flex w-12 h-12 bg-green-100 rounded-lg items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7m0 0c0 2.21-3.582 4-8 4s-8-1.79-8-4m16 0c0-2.21-3.582-4-8-4S4 4.79 4 7m12-4v10c0 2.21-3.582 4-8 4s-8-1.79-8-4V7" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">Supabase Backend</h3>
+          <p class="text-sm text-gray-600">PostgreSQL + Auth + Realtime APIs</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 border border-gray-200 text-center">
+          <div class="inline-flex w-12 h-12 bg-orange-100 rounded-lg items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 9m0 0l-4 4m4-4l4-4" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">Docker-Ready</h3>
+          <p class="text-sm text-gray-600">Einfaches Deployment überall</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 border border-gray-200 text-center col-span-2 lg:col-span-1">
+          <div class="inline-flex w-12 h-12 bg-red-100 rounded-lg items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">MIT License</h3>
+          <p class="text-sm text-gray-600">100% Open Source & kommerziell nutzbar</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 border border-gray-200 text-center col-span-2 lg:col-span-1">
+          <div class="inline-flex w-12 h-12 bg-yellow-100 rounded-lg items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">Production-Ready</h3>
+          <p class="text-sm text-gray-600">Getestet und skaliert auf große Teams</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA SECTION ============ -->
+  <section class="py-20 lg:py-28 bg-gradient-to-r from-brand-600 to-brand-700">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl lg:text-4xl font-bold text-white mb-4">Jetzt starten</h2>
+      <p class="text-xl text-brand-100 mb-10 max-w-2xl mx-auto">
+        Entdecke alle Features von Skiru. Cloud oder Self-hosted — deine Wahl.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="pricing.html" class="w-full sm:w-auto bg-white hover:bg-gray-100 text-brand-600 font-semibold px-8 py-3.5 rounded-xl text-base transition shadow-lg">
+          Cloud-Plan ansehen
+        </a>
+        <a href="docs.html" class="w-full sm:w-auto border-2 border-white hover:bg-white/10 text-white font-semibold px-8 py-3.5 rounded-xl text-base transition">
+          Self-Hosting Guide
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-gray-900 text-gray-400 py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-5 gap-8 mb-12">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+              </svg>
+            </div>
+            <span class="text-lg font-bold text-white">Skiru</span>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed">Open-Source Skill-Management für moderne Teams. MIT-lizenziert.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-sm text-white mb-4">Produkt</h4>
+          <ul class="space-y-2.5 text-sm text-gray-500">
+            <li><a href="features.html" class="hover:text-gray-300 transition">Features</a></li>
+            <li><a href="pricing.html" class="hover:text-gray-300 transition">Pricing</a></li>
+            <li><a href="changelog.html" class="hover:text-gray-300 transition">Changelog</a></li>
+            <li><a href="#" class="hover:text-gray-300 transition">Roadmap</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-sm text-white mb-4">Ressourcen</h4>
+          <ul class="space-y-2.5 text-sm text-gray-500">
+            <li><a href="docs.html" class="hover:text-gray-300 transition">Dokumentation</a></li>
+            <li><a href="#" class="hover:text-gray-300 transition">API-Referenz</a></li>
+            <li><a href="blog.html" class="hover:text-gray-300 transition">Blog</a></li>
+            <li><a href="#" class="hover:text-gray-300 transition">Self-Hosting Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-sm text-white mb-4">Unternehmen</h4>
+          <ul class="space-y-2.5 text-sm text-gray-500">
+            <li><a href="about.html" class="hover:text-gray-300 transition">Über uns</a></li>
+            <li><a href="#" class="hover:text-gray-300 transition">Kontakt</a></li>
+            <li><a href="#" class="hover:text-gray-300 transition">Datenschutz</a></li>
+            <li><a href="#" class="hover:text-gray-300 transition">Impressum</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-500">&copy; 2026 Skiru. Open Source unter MIT-Lizenz.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/schwarzbr0t/skiru" class="text-gray-500 hover:text-gray-300 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="#" class="text-gray-500 hover:text-gray-300 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="text-gray-500 hover:text-gray-300 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

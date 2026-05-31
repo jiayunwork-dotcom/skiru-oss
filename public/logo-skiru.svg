@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="56" viewBox="0 0 170 56" fill="none">
+  <!-- skiru logo: 4x4 grid mark + mono-angular wordmark -->
+  <defs>
+    <linearGradient id="teal-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== GRID MARK ==================== -->
+  <!-- 4x4 grid, cell=11, gap=2, radius=2.5 -->
+  <!-- Row 0 -->
+  <rect x="2"  y="2"  width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.12"/>
+  <rect x="15" y="2"  width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.35"/>
+  <rect x="28" y="2"  width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.12"/>
+  <rect x="41" y="2"  width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.65"/>
+  <!-- Row 1 -->
+  <rect x="2"  y="15" width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.35"/>
+  <rect x="15" y="15" width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.65"/>
+  <rect x="28" y="15" width="11" height="11" rx="2.5" fill="url(#teal-grad)" opacity="1"/>
+  <rect x="41" y="15" width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.35"/>
+  <!-- Row 2 -->
+  <rect x="2"  y="28" width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.65"/>
+  <rect x="15" y="28" width="11" height="11" rx="2.5" fill="url(#teal-grad)" opacity="1"/>
+  <rect x="28" y="28" width="11" height="11" rx="2.5" fill="#863BFF" opacity="1"/>
+  <rect x="41" y="28" width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.12"/>
+  <!-- Row 3 -->
+  <rect x="2"  y="41" width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.12"/>
+  <rect x="15" y="41" width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.35"/>
+  <rect x="28" y="41" width="11" height="11" rx="2.5" fill="#863BFF" opacity="0.65"/>
+  <rect x="41" y="41" width="11" height="11" rx="2.5" fill="url(#teal-grad)" opacity="1"/>
+
+  <!-- ==================== MONO-ANGULAR WORDMARK ==================== -->
+  <!-- All straight lines, no curves. 45° terminal cuts. Monospaced 16px cells, 4px gaps, 4px stroke. -->
+  <g transform="translate(66,20)" fill="#08060D">
+
+    <!-- s: angular zigzag with 45° corner cuts at top-right and bottom-left -->
+    <path d="M0,0 H14 L16,2 V4 H4 V10 H16 V24 H2 L0,22 V20 H12 V14 H0 Z"/>
+
+    <!-- k: stem with 45° ascender cut + angular arm parallelograms -->
+    <!-- stem -->
+    <path d="M20,-8 H22 L24,-6 V24 H20 Z"/>
+    <!-- upper arm -->
+    <path d="M24,7 L34,0 L36,2 V4 L24,11 Z"/>
+    <!-- lower arm -->
+    <path d="M24,13 L36,20 V22 L34,24 L24,17 Z"/>
+
+    <!-- i: stem + teal diamond dot (AI insight accent) -->
+    <rect x="46" y="0" width="4" height="24"/>
+    <path d="M48,-7 L52,-4 L48,-1 L44,-4 Z" fill="url(#teal-grad)"/>
+
+    <!-- r: angular shoulder with 45° drop terminal -->
+    <path d="M60,0 H76 V8 L74,10 H72 V4 H64 V24 H60 Z"/>
+
+    <!-- u: angular base with 45° inner chamfers -->
+    <path d="M80,0 H84 V18 L86,20 H90 L92,18 V0 H96 V24 H80 Z"/>
+
+  </g>
+</svg>

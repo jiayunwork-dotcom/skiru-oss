@@ -1,3 +1,4 @@
+
 /**
  * Sanitizes error messages for user display.
  * In production: returns generic user-friendly messages.
@@ -13,7 +14,7 @@ export function sanitizeError(error: unknown, fallback = 'Something went wrong. 
 
   // Map known error patterns to friendly messages
   const patterns: [RegExp, string][] = [
-    [/duplicate key|already exists|unique constraint/i, 'This item already exists.'],
+    [/duplicate key|already exists|unique constraint/i, 'This item already exists in Skiru.'],
     [/violates foreign key/i, 'This item is referenced by other data and cannot be modified.'],
     [/permission denied|row-level security/i, 'You do not have permission to perform this action.'],
     [/invalid input syntax/i, 'Please check your input and try again.'],
